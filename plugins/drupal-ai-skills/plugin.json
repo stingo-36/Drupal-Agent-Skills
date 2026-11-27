@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "drupal-ai-skills",
+  "version": "0.1.0",
+  "description": "Build and audit custom Drupal extensions and assess Drupal 10 to 11 upgrades.",
+  "repository": "https://github.com/stingo-36/Drupal-Agent-Skills",
+  "author": {
+    "name": "stingo-36"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Drupal Agent Skills",
+        "shortDescription": "Drupal 10 and 11 workflows",
+        "category": "Developer Tools"
+      }
+    }
+  }
+}

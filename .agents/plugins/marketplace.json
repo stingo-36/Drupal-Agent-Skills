@@ -1,0 +1,20 @@
+{
+  "name": "drupal-ai",
+  "interface": {
+    "displayName": "Drupal Agent Skills"
+  },
+  "plugins": [
+    {
+      "name": "drupal-ai-skills",
+      "source": {
+        "source": "local",
+        "path": "./plugins/drupal-ai-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
