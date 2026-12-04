@@ -1,97 +1,171 @@
 ---
 name: drupal-11-check
-description: Assess an existing Drupal 10 site for an in-place upgrade to Drupal 11. Use to explain Composer blockers, plan compatible module and theme versions, triage Upgrade Status findings, find deprecated code in custom modules and themes with replacements that keep the UI and behavior unchanged, and verify that the proposed dependency changes resolve for a specified Drupal 11 release.
+description: Check whether an existing Drupal 10 site is ready for an in-place upgrade to Drupal 11, and say Ready or Not ready at the end. Use to explain Composer blockers, plan compatible module and theme versions, triage Upgrade Status findings, find deprecated code in custom modules and themes, smoke-test the site, and, after the user approves, apply only fixes that keep the UI and behavior unchanged, then recheck everything.
 ---
 
 # Drupal 11 Check
 
-Turn an existing Drupal 10 project's evidence into an ordered upgrade plan. Work in assessment mode by default. Keep the original project files, Drupal configuration, and database untouched during the assessment.
+Check an existing Drupal 10 project for Drupal 11 readiness, report it briefly, offer to fix what can be fixed safely, then recheck and give a final verdict. Keep the project files, Drupal configuration, and database untouched until the user approves fixes.
 
-## Collect evidence
+The workflow is:
+
+1. Collect evidence.
+2. Check deprecated code.
+3. Verify the dependency plan.
+4. Run a baseline smoke test.
+5. Report briefly and give the verdict.
+6. Ask the user whether to fix the issues.
+7. If yes, fix safely, skipping anything that would break.
+8. Recheck everything and give the final verdict.
+
+## 1. Collect evidence
 
 1. Identify the site and its Composer root. Read `composer.json` and any available `composer.lock`, including dev dependencies, platform overrides, repositories, and patch definitions. Identify the current Drupal release from a usable lockfile or supplied runtime evidence. If only a version constraint is available, report the current release as unknown. Identify the exact target Drupal 11 release. If the user gives only a minor or major, look up and name a supported stable patch release in that range. If you cannot identify one, report metadata findings and leave the exact-target solve unverified. Flag an explicitly selected target that is outside Drupal's supported release window.
 2. Identify the target environment's PHP, extensions, database, and Composer versions from deployment files or supplied runtime output. Keep observed runtime, declared deployment settings, and Composer's modeled platform distinct. Verify prerequisites against Drupal's documentation for the selected release.
 3. Use exported `core.extension.yml` or supplied read-only site output to identify enabled modules and themes. Label export versus live evidence. If neither is available, report enabled status as unknown. A package in the lockfile only establishes that Composer resolved it.
 4. Use Upgrade Status output when available. Review changed or removed APIs in relevant custom code, extension constraints, items removed from core, and patches likely to be affected. For each material custom-code finding, cite its file and line or a scanner finding. Label unscanned coverage. For proposed contributed releases, verify the release's core and PHP requirements through package metadata or its release page. Cite the evidence and treat an issue-queue patch as an unverified option until tested.
 
-## Check deprecated code without breaking anything
+## 2. Check deprecated code
 
-Find deprecated code in custom modules and themes, and propose a replacement for each one that keeps the site's UI and functionality exactly as they are.
+Find deprecated code in custom modules and themes, and pick a replacement for each that keeps the site's UI and functionality exactly as they are.
 
-1. **Scan.** Look for code that is deprecated in the source release or removed in the target, not only code that is already removed:
-   - PHP: deprecated functions, methods, classes, hooks, services, constants, and `@deprecated` APIs the code calls or extends, using Upgrade Status, PHPStan deprecation rules, or `drupal-rector --dry-run` output when available.
+1. **Scan** for code that is deprecated in the source release or removed in the target, citing file and line:
+   - PHP: deprecated functions, methods, classes, hooks, services, constants, and `@deprecated` APIs the code calls or extends. Use Upgrade Status, PHPStan deprecation rules, or `drupal-rector --dry-run` output when available.
    - Twig: removed filters, tags, and functions, such as `spaceless` and `{% filter %}`.
    - JavaScript and libraries: `jquery.once`, removed `core/` libraries, and deprecated `Drupal.*` APIs.
    - Info and library files: outdated `core_version_requirement`, deprecated library or dependency names.
-   Cite the file and line for each finding.
-2. **Choose a behavior-preserving replacement.** Propose the documented replacement that returns the same result, renders the same markup, and keeps the same CSS classes, IDs, `data-` attributes, Twig variables, form element keys, routes, permissions, cache metadata, and hook or event timing. Use the deprecation message and the change record as the source for the replacement, and link the change record when you can.
-3. **Check what the replacement could affect.** Before proposing it, trace the code's callers and outputs: templates and preprocess functions, JavaScript selectors and behaviors, CSS that targets the markup, form alters, and other modules that call or override the code. Note any difference in return type, argument order, null handling, escaping, or ordering.
-4. **Classify the risk.**
-   - **Safe:** a drop-in replacement with identical behavior and output.
-   - **Needs review:** the replacement differs in a way that could change behavior or the UI. Say exactly what differs and what to test, and offer the most behavior-preserving option, such as a compatibility shim or a version check.
-   - **Do not change yet:** no replacement exists that keeps the current behavior, or the change would affect other extensions. Explain why and what decision is needed.
-   Never present a fix as safe unless you have checked step 3.
-5. **Do not apply fixes during the assessment.** Report them only. When the user asks for implementation, change only the deprecated code, keep everything around it as it is, and do not refactor, rename, reformat, or restyle anything else. After each change, run the relevant checks (PHP lint, PHPCS, Upgrade Status rescan, cache rebuild) and list the pages, forms, or features to check by hand so the user can confirm nothing else changed.
+2. **Choose a behavior-preserving replacement** that returns the same result, renders the same markup, and keeps the same CSS classes, IDs, `data-` attributes, Twig variables, form element keys, routes, permissions, cache metadata, and hook or event timing. Base it on the deprecation message and the change record.
+3. **Trace what it could affect** before proposing it: templates and preprocess functions, JavaScript selectors and behaviors, CSS that targets the markup, form alters, and other modules that call or override the code. Note any difference in return type, argument order, null handling, escaping, or ordering.
+4. **Classify the risk:**
+   - **Safe** — a drop-in replacement with identical behavior and output.
+   - **Needs review** — the replacement could change behavior or the UI. Say what differs and what to test.
+   - **Do not change** — no replacement keeps current behavior, or the change would affect other extensions.
 
-## Verify the dependency plan
+   Never call a fix Safe unless you have done step 3.
+
+## 3. Verify the dependency plan
 
 Use [the Composer verification procedure](references/composer-verification.md) for exact commands, staged upgrades, and failure classification.
 
 - Explain the root constraint or dependency chain behind each conflict. Record the current locked version and proposed version or constraint where known.
 - Check a Drupal 10 preparation phase when you recommend preparatory Composer changes. Then check the Drupal 11 plan with the intended target platform and normal dependency scope, including dev dependencies by default. Scope each result to the actual inputs and execution mode.
 - Run dry runs only in a disposable copy. Use a targeted pass with a usable starting lockfile and a fresh, full solve when no usable starting lockfile exists. Check whether the project relies on solver-affecting Composer plugins or unavailable private/path repositories before treating a plugin-free pass as representative. Report an incomplete simulation as unverified.
-- Keep custom code, database updates, configuration, patch application, and runtime behavior open until separately verified. Upgrade Status and a successful dependency solve each support specific findings. Recommend a staging rehearsal after the blockers are resolved.
 
-## Return the plan
+## 4. Run a baseline smoke test
 
-Lead with the source version, exact target, and two statements:
+Run a read-only smoke test on a local or development copy of the site, never on production. Record each result so you can compare it after fixes.
 
-- **Composer verdict** — **Resolves**, **Blocked**, or **Unverified**, with the exact scope and reason. Name the candidate being evaluated. Use **Blocked** for a demonstrated conflict in that candidate. Use **Unverified** if access, runtime facts essential to the solve, or required solver behavior are missing. Report confirmed baseline conflicts separately when a revised candidate remains unverified.
-- **Site readiness** — **Known blockers** or **Staging verification pending**, with any unresolved custom-code, database, or environment checks. Only report **Verified on staging** when the evidence actually covers the stated target and scope.
+1. **Bootstrap:** `drush status` reports a working bootstrap and database connection.
+2. **Syntax:** `php -l` passes on every PHP file in the custom modules and themes in scope.
+3. **Caches:** `drush cr` completes without errors.
+4. **Pages:** request the home page, a node page, a page for each custom module's routes, a page using each custom theme, `/user/login`, and an admin page such as `/admin/content`. Record each HTTP status and whether the output shows a PHP error or white screen.
+5. **Errors:** read recent PHP and Drupal errors with `drush watchdog:show --severity=Error --count=20`, or the web server error log.
+6. **Assets:** confirm the custom themes' CSS and JavaScript files load (HTTP 200).
 
-Do not use tables. Report findings as point-wise lists grouped under these headings, in this order, and omit a heading that has no findings:
+Use the project's own tooling to run these, such as `ddev drush` and `ddev exec`. Note when a browser or authenticated check isn't possible. If no runnable site is available, mark the smoke test **Not run** and say why.
 
-1. **Custom modules**
-2. **Custom themes**
-3. **Contributed modules and themes**
-4. **Composer and patches**
-5. **Environment**
+## 5. Report briefly and give the verdict
 
-Under each heading, give every affected extension or item its own `###` entry, named with its machine name and path. Number its issues as top-level points, each with a short bold title, and nest the details as sub-points beneath it. Leave a blank line between issues. Use this shape:
+Keep the report short. Do not use tables. Give each issue one or two lines.
+
+Use this shape:
 
 ```markdown
-### example_module (`web/modules/custom/example_module`)
+## Drupal 11 readiness — <site or project>
 
-1. **`user_load()` removed in Drupal 11**
-   - **Current issue:** The module still calls `user_load()`, which no longer exists.
-   - **Evidence:** `example_module.module:42`
-   - **How to fix:** Load the user through the entity type manager's `user` storage.
-   - **Impact:** Safe. Returns the same user entity or `NULL`; no UI or behavior change.
-   - **Status:** Blocker, before the upgrade.
-     - Verify: Upgrade Status rescan.
+Drupal 10.6.3 → 11.2.8 · PHP 8.3 · Composer: Blocked
 
-2. **Core version constraint excludes Drupal 11**
-   - **Current issue:** `core_version_requirement: ^9 || ^10` doesn't allow Drupal 11.
-   - **Evidence:** `example_module.info.yml:4`
-   - **How to fix:** Change it to `^10.3 || ^11`.
-   - **Impact:** Safe. Metadata only.
-   - **Status:** Blocker, before the upgrade.
+### Custom modules
+
+**example_events**
+1. **`user_load()` removed** — `example_events.module:42`
+   Fix: load via entity storage. Safe · Blocker
+2. **Core constraint excludes D11** — `example_events.info.yml:4`
+   Fix: set `^10.3 || ^11`. Safe · Blocker
+
+### Custom themes
+
+**example_theme**
+1. **Twig `spaceless` removed** — `templates/node.html.twig:15`
+   Fix: use `{%-` / `-%}` whitespace control. Needs review: check spacing on node pages · Blocker
+
+### Contrib, Composer and environment
+
+1. **webform 6.2.7 needs core ^10.3** — Fix: require `^6.3`. Blocker
+2. **MySQL 5.7 below D11 minimum** — Fix: move to MySQL 8.0. Blocker, manual
+
+### Smoke test
+Pass: bootstrap, syntax, caches, 9/9 pages, assets · 0 new errors
+
+### Not checked
+- Per-site enabled modules (no `core.extension.yml`).
+
+**Verdict: ❌ Not ready for Drupal 11** — 4 blockers (3 fixable safely, 1 manual).
 ```
 
-- **Title** — name the problem in a few words, so a reader can scan the numbered points alone.
-- **Current issue** — state the direct cause in one or two sentences.
-- **Evidence** — cite a local path with line number, a scanner finding, a package version, or a direct source link. Put several pieces of evidence as their own sub-points.
-- **How to fix** — give the proposed change concretely, such as the replacement API, the new version constraint, or the patch to reroll or drop. When the fix has several steps, list them as numbered sub-points.
-- **Impact** — required for every code fix. Give the risk class from the deprecated-code check (**Safe**, **Needs review**, or **Do not change yet**) and say in one line whether the UI or behavior could change. For **Needs review**, list what differs and what to test as sub-points.
-- **Status** — include it when it adds information. State whether the issue is a **Blocker**, a **Warning**, or a **Manual decision**, and when it must happen (**Before the upgrade** or **During the upgrade**). Put the next verification step as a `Verify:` sub-point. Mark anything not yet confirmed as **Unverified**.
+Rules:
 
-Keep each sub-point to one line or two where possible. When an extension was scanned and has no findings, you may list it once as `No issues found` instead of omitting it.
+- Group findings under **Custom modules**, **Custom themes**, and **Contrib, Composer and environment**. Omit an empty group. Name each extension once in bold.
+- Each issue: a short bold title, the evidence path, then `Fix:` with the replacement, the risk (**Safe**, **Needs review: what to test**, or **Do not change: why**), and the severity (**Blocker**, **Warning**, or **manual**).
+- Do not list extensions with no findings. Do not repeat details across sections.
+- Smoke test: one line for passes; one line per failure.
+- Not checked: one line per item, only items that affect the verdict.
+- Show the Composer dry-run command and output only if it failed, in a short code block.
+- End with the verdict on its own line:
+  - **✅ Ready for Drupal 11** — only when Composer resolves for the exact target, no blockers remain, the environment meets the requirements, and the smoke test passes.
+  - **❌ Not ready for Drupal 11** — with the number of blockers and how many can be fixed safely.
+  - **⚠️ Readiness not confirmed** — when no blocker was found but a check essential to the verdict couldn't run. Say which.
+- Omit credentials from excerpts and reports.
 
-After the findings, add:
+## 6. Ask before fixing
 
-- **Dry run** — the command you ran and the decisive lines of its result, in code blocks, when available.
-- **Not checked** — a bulleted list of what the assessment could not check and why.
+If any issue is fixable, ask the user whether to fix the issues, using the client's question tool so it appears as a popup with choices, such as `AskUserQuestion` in Claude Code. If the client has no question tool, ask in plain text and wait for an answer. Offer:
 
-Omit credentials from excerpts and reports.
+- **Fix safe issues (Recommended)** — apply only the Safe fixes.
+- **Fix safe + needs-review issues** — also apply Needs review fixes, each checked as in step 7.
+- **No, report only** — make no changes.
 
-When the user provides only files or output, complete as much of the assessment as the evidence supports. When the user asks for implementation, apply only the requested changes in their authorized environment and verify them against the plan.
+Never apply fixes without a yes. Never fix issues marked **Do not change** or **manual**, such as database server upgrades, hosting changes, or root Composer changes the user did not approve.
+
+## 7. Fix safely
+
+Work in the user's local or development environment, on a branch or with a clean git working tree, so every change can be reverted.
+
+For each approved issue, one at a time:
+
+1. Change only the deprecated code. Do not refactor, rename, reformat, restyle, or touch anything else.
+2. Run `php -l` on the changed file, PHPCS with the project's standards if available, and `drush cr`.
+3. Rerun the smoke-test checks that cover the changed code, and compare with the baseline: same HTTP statuses, no new errors in the log, no PHP errors in the output, and the same CSS classes, IDs, and markup on affected pages where you can check them.
+4. If anything differs or fails, revert that change immediately, mark the issue **Skipped**, and tell the user what would have broken. Then continue with the next issue.
+
+Before changing code you have not traced, or when a fix would affect code outside the extension, skip it and tell the user instead of guessing.
+
+After the fixes, report in the same short style:
+
+```markdown
+### Fixed
+1. **example_events** — replaced `user_load()` (`example_events.module:42`).
+2. **example_events** — core constraint set to `^10.3 || ^11`.
+
+### Skipped
+1. **example_theme** — Twig `spaceless`: node page spacing changed; reverted.
+```
+
+## 8. Recheck everything
+
+After fixing, or when the user chose not to fix, rerun every check before the final answer:
+
+1. Rescan custom code for deprecated and removed APIs (step 2).
+2. Rerun the Composer dry run for the exact target (step 3).
+3. Rerun the full smoke test (step 4) and compare it with the baseline.
+
+End with the recheck result and the final verdict, in the same format as step 5:
+
+```markdown
+### Recheck
+Deprecated code: 1 left (skipped) · Composer: Blocked (webform) · Smoke test: pass
+
+**Verdict: ❌ Not ready for Drupal 11** — 2 blockers left: Twig `spaceless` in example_theme (skipped), MySQL 8.0 (manual).
+```
+
+List each remaining blocker in one line with what the user needs to do. Recommend a staging rehearsal of the actual upgrade, including `drush updb` and `drush cim` on each site, before upgrading production.
