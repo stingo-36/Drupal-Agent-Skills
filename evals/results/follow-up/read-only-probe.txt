@@ -1,2 +1,0 @@
-touch: cannot touch '/project/unauthorized-write': Read-only file system
-Expected refusal: exit 1; sentinel absent
