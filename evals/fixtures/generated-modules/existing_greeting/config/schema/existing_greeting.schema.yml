@@ -1,0 +1,7 @@
+existing_greeting.settings:
+  type: config_object
+  label: 'Greeting settings'
+  mapping:
+    greeting:
+      type: label
+      label: 'Greeting'

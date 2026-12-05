@@ -1,6 +1,6 @@
 interface:
   display_name: "Drupal 11 Check"
-  short_description: "Find and verify Drupal 10 to 11 upgrade blockers"
-  default_prompt: "Use $drupal-11-check to assess this Drupal 10 project against Drupal 11 and verify the proposed dependency changes."
+  short_description: "Fix custom code for Drupal 11 while preserving UI"
+  default_prompt: "Use $drupal-11-check to replace deprecated PHP functions and methods in these custom modules and themes. Verify functionality and UI in a disposable copy and skip database updates."
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"

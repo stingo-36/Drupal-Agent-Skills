@@ -1,0 +1,3 @@
+edit existing greeting:
+  title: 'Edit the public greeting'
+  restrict access: true

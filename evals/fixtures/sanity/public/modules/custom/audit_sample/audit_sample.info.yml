@@ -1,0 +1,6 @@
+name: Audit sample
+type: module
+core_version_requirement: '^10.2'
+dependencies:
+  - drupal:file
+  - missing_example:missing_example

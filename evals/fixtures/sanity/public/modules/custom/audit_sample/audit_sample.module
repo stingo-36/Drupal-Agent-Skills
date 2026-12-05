@@ -1,0 +1,22 @@
+<?php
+
+use Drupal\file\FileInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function audit_sample_theme(): array {
+  return [
+    'audit_sample_card' => [
+      'variables' => ['title' => NULL],
+      'template' => 'audit-sample-card',
+    ],
+  ];
+}
+
+/**
+ * Checks the file extension.
+ */
+function audit_sample_check_upload(FileInterface $file): array {
+  return file_validate_extensions($file, 'txt');
+}

@@ -1,0 +1,17 @@
+existing_greeting.page:
+  path: '/hello'
+  defaults:
+    _controller: '\Drupal\existing_greeting\Controller\GreetingController::page'
+    _title: 'Hello'
+  requirements:
+    _permission: 'access content'
+
+existing_greeting.settings:
+  path: '/admin/config/system/greeting'
+  defaults:
+    _form: '\Drupal\existing_greeting\Form\GreetingSettingsForm'
+    _title: 'Greeting settings'
+  requirements:
+    _permission: 'edit existing greeting'
+  options:
+    _admin_route: true

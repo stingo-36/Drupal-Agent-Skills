@@ -1,0 +1,10 @@
+<?php
+
+use Drupal\file\FileInterface;
+
+/**
+ * Checks the file extension.
+ */
+function audit_sample_check_upload(FileInterface $file): array {
+  return file_validate_extensions($file, 'txt');
+}

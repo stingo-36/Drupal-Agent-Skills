@@ -1,0 +1,4 @@
+services:
+  site_report.formatter:
+    class: Drupal\site_report\ReportFormatter
+    arguments: ['@http_client']

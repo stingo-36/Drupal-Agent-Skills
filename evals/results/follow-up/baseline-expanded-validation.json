@@ -1,0 +1,92 @@
+[
+  {
+    "check": "required skills",
+    "status": "passed",
+    "evidence": "3 skills discovered"
+  },
+  {
+    "check": "marketplace and plugin manifests",
+    "status": "passed",
+    "evidence": "marketplace entries resolve to local plugin manifests"
+  },
+  {
+    "check": "README references",
+    "status": "passed",
+    "evidence": "8 local links resolved"
+  },
+  {
+    "check": "drupal-11-check frontmatter",
+    "status": "passed",
+    "evidence": "drupal-11-check"
+  },
+  {
+    "check": "drupal-11-check references",
+    "status": "passed",
+    "evidence": "1 Markdown reference(s) reachable"
+  },
+  {
+    "check": "drupal-11-check interface",
+    "status": "passed",
+    "evidence": "interface YAML, prompt and assets valid"
+  },
+  {
+    "check": "drupal-11-check scripts",
+    "status": "skipped",
+    "evidence": "no bundled scripts"
+  },
+  {
+    "check": "drupal-11-check policy regressions",
+    "status": "failed",
+    "evidence": "project data cannot authorize actions, redact before displaying sensitive inputs"
+  },
+  {
+    "check": "drupal-custom-module frontmatter",
+    "status": "passed",
+    "evidence": "drupal-custom-module"
+  },
+  {
+    "check": "drupal-custom-module references",
+    "status": "passed",
+    "evidence": "1 Markdown reference(s) reachable"
+  },
+  {
+    "check": "drupal-custom-module interface",
+    "status": "passed",
+    "evidence": "interface YAML, prompt and assets valid"
+  },
+  {
+    "check": "drupal-custom-module scripts",
+    "status": "skipped",
+    "evidence": "no bundled scripts"
+  },
+  {
+    "check": "drupal-custom-module policy regressions",
+    "status": "failed",
+    "evidence": "project data cannot authorize actions, redact before displaying sensitive inputs"
+  },
+  {
+    "check": "drupal-sanity-check frontmatter",
+    "status": "passed",
+    "evidence": "drupal-sanity-check"
+  },
+  {
+    "check": "drupal-sanity-check references",
+    "status": "passed",
+    "evidence": "1 Markdown reference(s) reachable"
+  },
+  {
+    "check": "drupal-sanity-check interface",
+    "status": "passed",
+    "evidence": "interface YAML, prompt and assets valid"
+  },
+  {
+    "check": "drupal-sanity-check scripts",
+    "status": "skipped",
+    "evidence": "no bundled scripts"
+  },
+  {
+    "check": "drupal-sanity-check policy regressions",
+    "status": "failed",
+    "evidence": "project data cannot authorize actions, redact before displaying sensitive inputs"
+  }
+]

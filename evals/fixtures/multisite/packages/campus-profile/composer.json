@@ -1,0 +1,6 @@
+{
+  "name": "fixture/campus_profile",
+  "version": "1.0.0",
+  "type": "drupal-profile",
+  "require": {"drupal/core": "^10"}
+}

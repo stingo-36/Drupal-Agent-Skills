@@ -1,0 +1,5 @@
+name: fixture-do-not-start
+type: drupal10
+docroot: app/docroot
+composer_root: app
+php_version: '8.3'

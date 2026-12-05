@@ -1,0 +1,7 @@
+existing_greeting.page:
+  path: '/hello'
+  defaults:
+    _controller: '\Drupal\existing_greeting\Controller\GreetingController::page'
+    _title: 'Hello'
+  requirements:
+    _permission: 'access content'

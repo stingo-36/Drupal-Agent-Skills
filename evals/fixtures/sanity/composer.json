@@ -1,0 +1,5 @@
+{
+  "name": "fixture/extension-audit",
+  "require": {"drupal/core-recommended": "~10.6.0"},
+  "extra": {"drupal-scaffold": {"locations": {"web-root": "public/"}}}
+}
