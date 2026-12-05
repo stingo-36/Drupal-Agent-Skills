@@ -1,0 +1,4 @@
+services:
+  audit_sample.report:
+    class: Drupal\audit_sample\Report
+    arguments: ['@audit_sample.missing_store']

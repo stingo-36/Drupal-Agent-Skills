@@ -1,40 +1,40 @@
 # Module development and verification
 
-## Files and discovery
-
-| Create when needed | Place in the module |
+| Purpose | Drupal placement |
 | --- | --- |
-| Module metadata | `<machine_name>.info.yml` at the module root |
-| Routes, permissions, and menu links | `<machine_name>.routing.yml`, `<machine_name>.permissions.yml`, and the applicable `<machine_name>.links.*.yml` at the module root |
-| Container services and subscribers | `<machine_name>.services.yml` at the root for explicit definitions. Use PSR-4 class paths such as `src/EventSubscriber/`. |
-| Controllers, forms, plugins, and entities | `src/Controller/`, `src/Form/`, `src/Plugin/`, or `src/Entity/`. Follow the API's specific discovery path, such as `src/Plugin/Block/` for a block. |
-| Hook classes and compatibility wrappers | `src/Hook/` for class-based hooks and `<machine_name>.module` for compatibility wrappers and hooks that require procedural discovery |
-| Install and update lifecycle | `<machine_name>.install` for install, schema, uninstall, and numbered update hooks. Use `<machine_name>.post_update.php` for post-update functions. |
-| Configuration defaults and schema | `config/install/` for defaults, `config/optional/` for configuration that can wait for its dependencies, and `config/schema/<machine_name>.schema.yml` for the module's configuration schema |
-| Assets and templates | `<machine_name>.libraries.yml` at the root, `css/` and `js/` for assets, and `templates/` for Twig |
-| Automated tests | `tests/src/Unit/`, `tests/src/Kernel/`, `tests/src/Functional/`, or `tests/src/FunctionalJavascript/`, according to the behavior under test |
+| Metadata | `<module>.info.yml` with `name`, `type: module`, `core_version_requirement` and dependency names such as `drupal:node` |
+| Routes, access and UI links | `<module>.routing.yml`, `<module>.permissions.yml` and applicable `<module>.links.*.yml` |
+| Container services and subscribers | `<module>.services.yml` and PSR-4 paths such as `src/EventSubscriber/` |
+| Controllers, forms, entities and plugins | `src/Controller/`, `src/Form/`, `src/Entity/` and the specific plugin manager's discovery path |
+| Hooks and lifecycle | `src/Hook/` or `<module>.module` for compatible hooks, `<module>.install` for numbered updates, `<module>.post_update.php` for post-updates |
+| Configuration | `config/install/` for defaults, `config/optional/` for optional configuration and `config/schema/<module>.schema.yml` for configuration types |
+| Rendering and browser assets | `templates/`, `<module>.libraries.yml`, `css/` and `js/` as needed |
+| Tests | `tests/src/Unit/`, `Kernel/`, `Functional/` or `FunctionalJavascript/` under `tests/src/` |
 
-Set `name`, `type: module`, and `core_version_requirement` in the info file. Add a clear description and follow the project's package grouping. Use a constraint with both selected minor floors. For example, `'^10.6 || ^11.4'` describes a module whose selected minimums are 10.6 and 11.4. Declare required Drupal modules using their project and module names, such as `drupal:node`. Only add a module-level `composer.json` when packaging or dependency management needs it.
+- Match exact core and PHP floors to the project. For example, `~10.6.0 || ~11.3.0` accepts patch releases in the two named minor lines. Align any module-level Composer manifest with the info file. A declared range expresses intent and needs testing.
+- Inject services through the constructor, with the container definition or factory appropriate to the controller, form or plugin type. Keep procedural entry points thin. Use Entity API storage and explicit query `accessCheck()` decisions and check entity and field access when exposing results. A database query or Entity API load alone does not apply every output access rule.
+- For hooks that support class-based discovery, `#[Hook]` in `src/Hook/` is available from Drupal 11.1. The documented Drupal 10.1–11.0 compatibility pattern uses a registered service and a procedural `#[LegacyHook]` wrapper. Choose it when the supported floors and hook allow it. Verify each hook fires once. Check the exact hook before migrating discovery, including lifecycle hooks that require a specific procedural file. Likewise, use plugin attributes only where the exact manager supports them on both floors.
+- Use typed configuration and schema for deployable settings. Pick config, state, content or key/secret storage according to the data's lifecycle. Defaults in `config/install` apply on installation and do not backfill an already-enabled module. Plan existing-site defaults or migrations explicitly and preserve saved data. Keep entity operations, input validation, and error handling in the appropriate APIs.
+- Include the source `langcode` in defaults for config with translatable properties such as `label` or `text`. Preserve an existing language code and handle older or absent records before typed form validation. Use `string` for intentionally non-translatable values. Verify that the form saves and the updated value renders on both clean and already-enabled fixtures.
 
-## Compatibility and coding standards
+## Security and code quality checks
 
-- Use constructor injection where supported by the relevant service, controller, form, or plugin factory. Follow the factory or registration pattern supported by the minimum versions. Keep procedural entry points thin and delegate substantial logic to a service.
-- Prefer `#[Hook(...)]` methods in `src/Hook/` when the hook supports class discovery on the Drupal 11 target. For Drupal 10 or 11.0 compatibility, use Drupal's documented pattern. Register the hook class as a service and add a thin `#[LegacyHook]` function in `<machine_name>.module` that delegates to the class. Preserve the hook signature, reference parameters, and return value where applicable. Verify the hook runs once on each target.
-- Where a hook requires procedural discovery on the selected targets, keep the required function in Drupal's expected file and delegate substantial logic to a class or service. Apply Drupal Coder checks to `.module`, `.install`, and PHP class files.
-- Prefer PHP attributes for plugins when the specific plugin manager supports them on both minimum versions. Check the plugin manager and a core or contributed example for the actual plugin type. Avoid using a discovery mechanism deprecated on either target.
-- Follow Drupal's PHP, documentation, YAML, Twig, and JavaScript standards for the languages used, plus the project's configured rules. For features that expose routes or UI, wire permissions and access to the requested behavior, preserve render and access cacheability, and use Drupal translation APIs for user-facing strings.
+- Resolve routes to callable handlers and match route and operation access to declared permissions or entity and field access. Use Form API for form validation and CSRF handling. Use the route's documented CSRF check for state-changing non-form requests where appropriate, and constrain HTTP methods so GET requests do not change state. Check denied as well as permitted access.
+- Validate inputs according to their use. Use Database API conditions or placeholders for query values, and allowlist dynamic identifiers or operators. Keep untrusted text escaped using Twig autoescaping or `#plain_text`. Check raw markup, URLs and JavaScript DOM insertion separately. Use translation APIs for interface strings and placeholders.
+- Use `managed_file` with file validator constraints supported by the target versions. Limit type and size, use a non-executable storage path, and check file ownership, access and lifecycle before exposing downloads. For confidential files, use private storage outside the webroot and enforce download authorization. A private URI alone does not define who may read a file.
+- Inject the HTTP client and keep TLS certificate verification enabled. Constrain request destinations and redirects when endpoint configuration can be influenced by users. Keep credentials in the project's approved secret source and out of source, exported config, URLs, logs and error responses. Validate responses and handle failures or timeouts with a bounded, appropriate retry policy when the operation supports retries.
+- Check service constructor signatures and registrations, plugin discovery, module and class names, schema/default agreement, and exception handling. Carry access and entity/config cacheability into render arrays or cacheable responses. Vary by the actual context, invalidate with dependency tags and honor max-age. Test that personalized output cannot be reused for the wrong visitor.
 
 ## Verification
 
-- Run the repository's lint and coding standards checks against the module. For a project with Coder configured and without a project-specific ruleset, an example is `vendor/bin/phpcs --standard=Drupal,DrupalPractice --extensions=php,module,inc,install,profile,test,yml <module-path>`. Use the configured Twig or frontend checks for any relevant files.
-- Run the project's Drupal-aware PHPStan configuration and any configured deprecation checks. When available, run Upgrade Status from Drupal 10 as additional forward-compatibility evidence. Resolve actual calls and plugin or hook discovery against versioned API docs or source. A passing style check alone provides no deprecation coverage. Keep deprecation checks enabled and fix deprecated calls on any supported target.
-- Verify module discovery and installation, then exercise the smallest meaningful success path and relevant access or configuration behavior on both targeted majors. Consider a unit test for isolated logic, a kernel test for container or storage behavior, or a functional test for a route or form. Use the project's existing test tooling and isolated site data for tests that change state. Record any version, deprecation, or runtime coverage gaps.
+- Run the repository's checks in its runner. For Drupal Coder without repository overrides, use `vendor/bin/phpcs --standard=Drupal,DrupalPractice --extensions=php,module,inc,install,profile,theme,test,yml <module-path>` with Coder registered. Use the project's PHPStan config and deprecation rules. Linting and style results do not establish runtime compatibility.
+- Use a unit test for standalone logic, kernel tests for container, config or storage integration and functional tests for routes, forms and permissions. Check existing installations, fresh defaults, invalid input, access and cache invalidation when relevant. Run with disposable data and report any missing PHP, database or frontend checks.
 
-## Official references
+## Drupal sources
 
-- [Naming and placing a Drupal module](https://www.drupal.org/docs/develop/creating-modules/naming-and-placing-your-drupal-module)
-- [Module metadata and core requirements](https://www.drupal.org/docs/develop/creating-modules/let-drupal-know-about-your-module-with-an-infoyml-file)
-- [Drupal core releases](https://www.drupal.org/project/drupal) and [PHP requirements by core version](https://www.drupal.org/docs/getting-started/system-requirements/php-requirements)
-- [Drupal coding standards](https://www.drupal.org/project/coding_standards) and [Coder](https://www.drupal.org/project/coder)
-- [Attribute-based plugins](https://www.drupal.org/docs/drupal-apis/plugin-api/attribute-based-plugins) and [object-oriented hooks change record](https://www.drupal.org/node/3442349)
-- [Drupal API reference](https://api.drupal.org/) and [Drupal automated test types](https://www.drupal.org/docs/develop/automated-testing/types-of-tests)
+- [Module metadata and core ranges](https://www.drupal.org/docs/develop/creating-modules/let-drupal-know-about-your-module-with-an-infoyml-file), [supported core releases](https://www.drupal.org/project/drupal), [PHP requirements](https://www.drupal.org/docs/getting-started/system-requirements/php-requirements)
+- [Object-oriented hooks and the compatibility shim](https://www.drupal.org/node/3442349), [attribute-based plugins](https://www.drupal.org/docs/drupal-apis/plugin-api/attribute-based-plugins)
+- [Route access checking](https://www.drupal.org/docs/drupal-apis/routing-system/access-checking-on-routes), [Cache API](https://www.drupal.org/docs/drupal-apis/cache-api), [Configuration API](https://www.drupal.org/docs/drupal-apis/configuration-api), [Entity API](https://www.drupal.org/docs/drupal-apis/entity-api), [Form API](https://www.drupal.org/docs/drupal-apis/form-api)
+- [Drupal 10 configuration data types](https://api.drupal.org/api/drupal/core%21config%21schema%21core.data_types.schema.yml/10) and [Drupal 11 configuration data types](https://api.drupal.org/api/drupal/core%21config%21schema%21core.data_types.schema.yml/11.x)
+- [Writing secure Drupal code](https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/writing-secure-code-for-drupal), [file validator constraints](https://www.drupal.org/node/3363700), [Key providers](https://www.drupal.org/project/key)
+- [Coding standards](https://www.drupal.org/project/coding_standards), [Coder](https://www.drupal.org/project/coder), [test types](https://www.drupal.org/docs/develop/automated-testing/types-of-tests)

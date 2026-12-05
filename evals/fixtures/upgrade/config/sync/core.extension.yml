@@ -1,0 +1,8 @@
+module:
+  book: 0
+  statistics: 0
+  tracker: 0
+  file: 0
+  audit_sample: 0
+theme:
+  stark: 0

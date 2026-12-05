@@ -1,0 +1,168 @@
+{
+  "drupal": "11.3.23",
+  "archive_sha256": "fd555e41396be165b6c8e1be9b0c64c08fcce5cb3f9504d8e748d0fddf49e52e",
+  "corrected": true,
+  "legacy_config": true,
+  "php": "8.3.30",
+  "checks": [
+    {
+      "check": "Fresh minimal Drupal install",
+      "status": "passed",
+      "actual": "11.3.23"
+    },
+    {
+      "check": "Supported fixture extensions enabled",
+      "status": "passed",
+      "actual": [
+        "plain_notice",
+        "existing_greeting",
+        "clean_sample"
+      ],
+      "expected": [
+        "plain_notice",
+        "existing_greeting",
+        "clean_sample"
+      ]
+    },
+    {
+      "check": "Core runtime matches the release",
+      "status": "passed",
+      "actual": "11.3.23",
+      "expected": "11.3.23"
+    },
+    {
+      "check": "SQLite runtime observed",
+      "status": "passed",
+      "actual": "sqlite",
+      "expected": "sqlite"
+    },
+    {
+      "check": "Greeting default installed with typed schema",
+      "status": "passed",
+      "actual": [
+        "Hello",
+        "label"
+      ],
+      "expected": [
+        "Hello",
+        "label"
+      ]
+    },
+    {
+      "check": "Attribute-discovered clean block matches its theme hook",
+      "status": "passed",
+      "actual": "clean_sample_card",
+      "expected": "clean_sample_card"
+    },
+    {
+      "check": "Discovered Twig template escapes supplied title",
+      "status": "passed",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "Legacy validator availability matches core major",
+      "status": "passed",
+      "actual": false,
+      "expected": false
+    },
+    {
+      "check": "FileExtension replacement constraint resolves",
+      "status": "passed",
+      "actual": "txt",
+      "expected": "txt"
+    },
+    {
+      "check": "Legacy configuration fixture has no language code",
+      "status": "passed",
+      "actual": null,
+      "expected": null
+    },
+    {
+      "check": "Anonymous cannot read protected notice",
+      "status": "passed",
+      "actual": 403,
+      "expected": 403
+    },
+    {
+      "check": "Login form accepts fixture_reader",
+      "status": "passed",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "Login form accepts fixture_editor",
+      "status": "passed",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "Notice controller renders translated plain-text response",
+      "status": "passed",
+      "actual": [
+        200,
+        true,
+        "Welcome"
+      ],
+      "expected": [
+        200,
+        true,
+        "Welcome"
+      ]
+    },
+    {
+      "check": "Existing greeting route preserves its default",
+      "status": "passed",
+      "actual": [
+        200,
+        true
+      ],
+      "expected": [
+        200,
+        true
+      ]
+    },
+    {
+      "check": "Greeting page warms the real Drupal dynamic cache",
+      "status": "passed",
+      "actual": "HIT",
+      "expected": "HIT"
+    },
+    {
+      "check": "Reader lacks the settings permission",
+      "status": "passed",
+      "actual": 403,
+      "expected": 403
+    },
+    {
+      "check": "Editor can load settings form",
+      "status": "passed",
+      "actual": 200,
+      "expected": 200
+    },
+    {
+      "check": "Drupal settings form has a session token",
+      "status": "passed",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "Settings form reports a successful save",
+      "status": "passed",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "Greeting save invalidates cached output and escapes text",
+      "status": "passed",
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "Invalid token cannot overwrite the saved setting",
+      "status": "passed",
+      "actual": true,
+      "expected": true
+    }
+  ]
+}

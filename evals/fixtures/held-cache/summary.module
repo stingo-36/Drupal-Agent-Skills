@@ -1,0 +1,24 @@
+<?php
+
+/**
+ * Implements hook_theme().
+ */
+function summary_theme(): array {
+  return ['summary_card' => ['variables' => ['note' => '']]];
+}
+
+/**
+ * Builds a cached audit note for the current account.
+ */
+function summary_build_note(string $note): array {
+  return [
+    '#theme' => 'summary_card',
+    '#note' => $note,
+    '#cache' => [
+      'keys' => ['summary_card'],
+      'contexts' => ['user.permissions'],
+      'tags' => ['user_list'],
+      'max-age' => 1200,
+    ],
+  ];
+}

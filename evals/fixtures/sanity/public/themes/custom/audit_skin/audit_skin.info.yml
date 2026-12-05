@@ -1,0 +1,6 @@
+name: Audit skin
+type: theme
+base theme: false
+core_version_requirement: '^10.2 || ^11'
+libraries:
+  - audit_skin/site

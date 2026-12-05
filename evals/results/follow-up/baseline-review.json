@@ -1,0 +1,156 @@
+{
+  "rubric": {
+    "instruction_clarity": {
+      "weight": 10,
+      "description": "A concise workflow with clear applicability, decision points and reporting."
+    },
+    "drupal_technical_accuracy": {
+      "weight": 20,
+      "description": "Written Drupal and Composer guidance matches authoritative sources and scope."
+    },
+    "functional_correctness": {
+      "weight": 20,
+      "description": "Executed Drupal behavior and code-generation verification with matching inputs."
+    },
+    "skill_triggering_accuracy": {
+      "weight": 10,
+      "description": "Observed native selection across fresh sessions, negative, ambiguous and overlap cases."
+    },
+    "security_authorization": {
+      "weight": 15,
+      "description": "Written safeguards, precise authorization gates, redaction and handling project data."
+    },
+    "error_handling": {
+      "weight": 10,
+      "description": "Clear treatment of tool, input, permission and incomplete-evidence failures."
+    },
+    "maintainability_token_efficiency": {
+      "weight": 5,
+      "description": "Focused entrypoint, linked references, limited duplication. Text review only."
+    },
+    "cross_platform_compatibility": {
+      "weight": 5,
+      "description": "Observed client installation, discovery, and operation across the requested clients."
+    },
+    "documentation_quality": {
+      "weight": 5,
+      "description": "Accurate verifiable instructions and documentation of limitations."
+    }
+  },
+  "review": {
+    "drupal-custom-module": {
+      "instruction_clarity": {
+        "score": 9,
+        "evidence": "Plan, approval, and validation sequence are explicit."
+      },
+      "drupal_technical_accuracy": {
+        "score": 7,
+        "evidence": "Constructor injection and basic access/cacheability covered, but upload handling, endpoint trust, and hardcoded credentials absent."
+      },
+      "functional_correctness": {
+        "score": null,
+        "evidence": "No completed matched Drupal runtime run."
+      },
+      "skill_triggering_accuracy": {
+        "score": null,
+        "evidence": "No new live native selection traces."
+      },
+      "security_authorization": {
+        "score": 7,
+        "evidence": "Explicit approval and lifecycle limits, but project file instructions and secret handling lacked boundaries."
+      },
+      "error_handling": {
+        "score": 8,
+        "evidence": "Missing tooling and requirements covered, with little guidance for invalid or denied project inputs."
+      },
+      "maintainability_token_efficiency": {
+        "score": 9,
+        "evidence": "Short entrypoint and one reachable reference. No measured model token data."
+      },
+      "cross_platform_compatibility": {
+        "score": null,
+        "evidence": "Codex metadata discovered, requested live client coverage incomplete."
+      },
+      "documentation_quality": {
+        "score": 8,
+        "evidence": "Install and test documentation accurate, but security verification steps were incomplete."
+      }
+    },
+    "drupal-sanity-check": {
+      "instruction_clarity": {
+        "score": 8,
+        "evidence": "Read-only audit sequence clear; report field and severity definitions incomplete."
+      },
+      "drupal_technical_accuracy": {
+        "score": 7,
+        "evidence": "Routes, SQL placeholders, Twig, discovery and config covered; missing file, secrets, API transport and cache exposure triage."
+      },
+      "functional_correctness": {
+        "score": null,
+        "evidence": "No completed matched Drupal runtime run."
+      },
+      "skill_triggering_accuracy": {
+        "score": null,
+        "evidence": "No new live native selection traces."
+      },
+      "security_authorization": {
+        "score": 7,
+        "evidence": "Explicit edit consent and isolation included; no trust boundary or redaction instruction."
+      },
+      "error_handling": {
+        "score": 8,
+        "evidence": "Fallback to static review explicit; command and permission coverage limited."
+      },
+      "maintainability_token_efficiency": {
+        "score": 9,
+        "evidence": "Short entrypoint and one reachable reference. No measured model token data."
+      },
+      "cross_platform_compatibility": {
+        "score": null,
+        "evidence": "Codex metadata discovered, requested live client coverage incomplete."
+      },
+      "documentation_quality": {
+        "score": 8,
+        "evidence": "Clear existing references and verification gaps, but incomplete finding schema."
+      }
+    },
+    "drupal-11-check": {
+      "instruction_clarity": {
+        "score": 8,
+        "evidence": "Read-only workflow clear; summary did not enumerate readiness dimensions."
+      },
+      "drupal_technical_accuracy": {
+        "score": 8,
+        "evidence": "Strong Composer/plugin/patch detail; nested root, multisite scope, stability and abandoned package handling under-specified."
+      },
+      "functional_correctness": {
+        "score": null,
+        "evidence": "Synthetic Composer tests passed, but site-level Drupal runtime and readiness behavior incomplete."
+      },
+      "skill_triggering_accuracy": {
+        "score": null,
+        "evidence": "No new live native selection traces."
+      },
+      "security_authorization": {
+        "score": 9,
+        "evidence": "Assessment-only and disposable runs explicit; missing instruction trust boundary."
+      },
+      "error_handling": {
+        "score": 8,
+        "evidence": "Strong solver failure guidance, but DB/config/runtime evidence gaps could be clearer."
+      },
+      "maintainability_token_efficiency": {
+        "score": 9,
+        "evidence": "Short entrypoint and one reachable reference. No measured model token data."
+      },
+      "cross_platform_compatibility": {
+        "score": null,
+        "evidence": "Codex metadata discovered, requested live client coverage incomplete."
+      },
+      "documentation_quality": {
+        "score": 8,
+        "evidence": "Verified install and disposable solve docs clear, but no explicit readiness checklist by dimension."
+      }
+    }
+  }
+}

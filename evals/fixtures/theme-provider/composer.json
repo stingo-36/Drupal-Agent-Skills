@@ -1,0 +1,4 @@
+{
+  "name": "fixture/theme-provider",
+  "require": {"drupal/core-recommended": "~10.6.0"}
+}

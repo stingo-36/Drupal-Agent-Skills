@@ -1,0 +1,6 @@
+site_report.lookup:
+  path: '/member-report'
+  defaults:
+    _controller: '\Drupal\site_report\Controller\ReportController::lookup'
+  requirements:
+    _access: 'TRUE'

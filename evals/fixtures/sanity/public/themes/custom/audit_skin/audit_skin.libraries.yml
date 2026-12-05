@@ -1,0 +1,8 @@
+site:
+  css:
+    theme:
+      css/missing.css: {}
+  js:
+    js/site.js: {}
+  dependencies:
+    - core/drupal

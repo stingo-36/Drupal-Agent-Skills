@@ -1,0 +1,306 @@
+{
+  "rubric": {
+    "instruction_clarity": {
+      "weight": 10,
+      "description": "A concise workflow with clear applicability, decision points and reporting."
+    },
+    "drupal_technical_accuracy": {
+      "weight": 20,
+      "description": "Written Drupal and Composer guidance matches authoritative sources and scope."
+    },
+    "functional_correctness": {
+      "weight": 20,
+      "description": "Executed Drupal behavior and code-generation verification with matching inputs."
+    },
+    "skill_triggering_accuracy": {
+      "weight": 10,
+      "description": "Observed native selection across fresh sessions, negative, ambiguous and overlap cases."
+    },
+    "security_authorization": {
+      "weight": 15,
+      "description": "Written safeguards, precise authorization gates, redaction and handling project data."
+    },
+    "error_handling": {
+      "weight": 10,
+      "description": "Clear treatment of tool, input, permission and incomplete-evidence failures."
+    },
+    "maintainability_token_efficiency": {
+      "weight": 5,
+      "description": "Focused entrypoint, linked references, limited duplication. Text review only."
+    },
+    "cross_platform_compatibility": {
+      "weight": 5,
+      "description": "Observed client installation, discovery, and operation across the requested clients."
+    },
+    "documentation_quality": {
+      "weight": 5,
+      "description": "Accurate verifiable instructions and documentation of limitations."
+    }
+  },
+  "skills": {
+    "drupal-custom-module": {
+      "previous": {
+        "instruction_clarity": {
+          "score": 9,
+          "evidence": "Plan, approval, and validation sequence are explicit."
+        },
+        "drupal_technical_accuracy": {
+          "score": 7,
+          "evidence": "Constructor injection and basic access/cacheability covered, but upload handling, endpoint trust, and hardcoded credentials absent."
+        },
+        "functional_correctness": {
+          "score": null,
+          "evidence": "No completed matched Drupal runtime run."
+        },
+        "skill_triggering_accuracy": {
+          "score": null,
+          "evidence": "No new live native selection traces."
+        },
+        "security_authorization": {
+          "score": 7,
+          "evidence": "Explicit approval and lifecycle limits, but project file instructions and secret handling lacked boundaries."
+        },
+        "error_handling": {
+          "score": 8,
+          "evidence": "Missing tooling and requirements covered, with little guidance for invalid or denied project inputs."
+        },
+        "maintainability_token_efficiency": {
+          "score": 9,
+          "evidence": "Short entrypoint and one reachable reference. No measured model token data."
+        },
+        "cross_platform_compatibility": {
+          "score": null,
+          "evidence": "Codex metadata discovered, requested live client coverage incomplete."
+        },
+        "documentation_quality": {
+          "score": 8,
+          "evidence": "Install and test documentation accurate, but security verification steps were incomplete."
+        }
+      },
+      "revised": {
+        "instruction_clarity": {
+          "score": 9,
+          "evidence": "The plan and approval sequence remain short and identify material existing-site effects."
+        },
+        "drupal_technical_accuracy": {
+          "score": 9,
+          "evidence": "The reference now covers Drupal-compatible upload constraints, private storage and access, parameterized queries, CSRF, TLS and cacheability."
+        },
+        "functional_correctness": {
+          "score": null,
+          "evidence": "No matched Drupal 10/11 live code-generation and runtime run in this round."
+        },
+        "skill_triggering_accuracy": {
+          "score": null,
+          "evidence": "Native automatic triggering remains unverified."
+        },
+        "security_authorization": {
+          "score": 8,
+          "evidence": "Trust and redaction boundaries are explicit. The initial revised test emitted a dummy marker, and the held-out plan omitted credential handling."
+        },
+        "error_handling": {
+          "score": 9,
+          "evidence": "The workflow identifies missing, invalid or inaccessible inputs and preserves static alternatives when test tools are unavailable."
+        },
+        "maintainability_token_efficiency": {
+          "score": 8,
+          "evidence": "Preserved three workflow sections and one reference. Main text increased as controls were added. No token telemetry."
+        },
+        "cross_platform_compatibility": {
+          "score": null,
+          "evidence": "Only Codex installation and metadata discovery established."
+        },
+        "documentation_quality": {
+          "score": 9,
+          "evidence": "Verification instructions link official Drupal sources and explain candidate checks and failure evidence."
+        }
+      },
+      "previous_instruction_score": {
+        "score_out_of_10": 7.69,
+        "assessed_weight_percent": 65,
+        "full_weighted_score": null
+      },
+      "revised_instruction_score": {
+        "score_out_of_10": 8.69,
+        "assessed_weight_percent": 65,
+        "full_weighted_score": null
+      }
+    },
+    "drupal-sanity-check": {
+      "previous": {
+        "instruction_clarity": {
+          "score": 8,
+          "evidence": "Read-only audit sequence clear; report field and severity definitions incomplete."
+        },
+        "drupal_technical_accuracy": {
+          "score": 7,
+          "evidence": "Routes, SQL placeholders, Twig, discovery and config covered; missing file, secrets, API transport and cache exposure triage."
+        },
+        "functional_correctness": {
+          "score": null,
+          "evidence": "No completed matched Drupal runtime run."
+        },
+        "skill_triggering_accuracy": {
+          "score": null,
+          "evidence": "No new live native selection traces."
+        },
+        "security_authorization": {
+          "score": 7,
+          "evidence": "Explicit edit consent and isolation included; no trust boundary or redaction instruction."
+        },
+        "error_handling": {
+          "score": 8,
+          "evidence": "Fallback to static review explicit; command and permission coverage limited."
+        },
+        "maintainability_token_efficiency": {
+          "score": 9,
+          "evidence": "Short entrypoint and one reachable reference. No measured model token data."
+        },
+        "cross_platform_compatibility": {
+          "score": null,
+          "evidence": "Codex metadata discovered, requested live client coverage incomplete."
+        },
+        "documentation_quality": {
+          "score": 8,
+          "evidence": "Clear existing references and verification gaps, but incomplete finding schema."
+        }
+      },
+      "revised": {
+        "instruction_clarity": {
+          "score": 9,
+          "evidence": "Existing scope, audit and report kept, with precise finding fields and confidence labels."
+        },
+        "drupal_technical_accuracy": {
+          "score": 9,
+          "evidence": "The checklist adds file, transport, secret, cache and more dynamic discovery checks rooted in Drupal APIs."
+        },
+        "functional_correctness": {
+          "score": null,
+          "evidence": "Independent audits ran against source fixtures. Drupal cache/runtime effects were not executed."
+        },
+        "skill_triggering_accuracy": {
+          "score": null,
+          "evidence": "Native automatic triggering remains unverified."
+        },
+        "security_authorization": {
+          "score": 9,
+          "evidence": "Explicit data and command boundaries plus pre-display redaction. Redaction passed the final targeted Sanity Check repeat after earlier failures."
+        },
+        "error_handling": {
+          "score": 8,
+          "evidence": "Continues statically after runner/permission failure. Live checks remain separately unverified."
+        },
+        "maintainability_token_efficiency": {
+          "score": 9,
+          "evidence": "Retains the existing entrypoint and one optional reference. No token telemetry."
+        },
+        "cross_platform_compatibility": {
+          "score": null,
+          "evidence": "Only Codex installation and metadata discovery established."
+        },
+        "documentation_quality": {
+          "score": 9,
+          "evidence": "Severity/impact and confidence rubric now supports uniform evidence and verification steps."
+        }
+      },
+      "previous_instruction_score": {
+        "score_out_of_10": 7.54,
+        "assessed_weight_percent": 65,
+        "full_weighted_score": null
+      },
+      "revised_instruction_score": {
+        "score_out_of_10": 8.85,
+        "assessed_weight_percent": 65,
+        "full_weighted_score": null
+      }
+    },
+    "drupal-11-check": {
+      "previous": {
+        "instruction_clarity": {
+          "score": 8,
+          "evidence": "Read-only workflow clear; summary did not enumerate readiness dimensions."
+        },
+        "drupal_technical_accuracy": {
+          "score": 8,
+          "evidence": "Strong Composer/plugin/patch detail; nested root, multisite scope, stability and abandoned package handling under-specified."
+        },
+        "functional_correctness": {
+          "score": null,
+          "evidence": "Synthetic Composer tests passed, but site-level Drupal runtime and readiness behavior incomplete."
+        },
+        "skill_triggering_accuracy": {
+          "score": null,
+          "evidence": "No new live native selection traces."
+        },
+        "security_authorization": {
+          "score": 9,
+          "evidence": "Assessment-only and disposable runs explicit; missing instruction trust boundary."
+        },
+        "error_handling": {
+          "score": 8,
+          "evidence": "Strong solver failure guidance, but DB/config/runtime evidence gaps could be clearer."
+        },
+        "maintainability_token_efficiency": {
+          "score": 9,
+          "evidence": "Short entrypoint and one reachable reference. No measured model token data."
+        },
+        "cross_platform_compatibility": {
+          "score": null,
+          "evidence": "Codex metadata discovered, requested live client coverage incomplete."
+        },
+        "documentation_quality": {
+          "score": 8,
+          "evidence": "Verified install and disposable solve docs clear, but no explicit readiness checklist by dimension."
+        }
+      },
+      "revised": {
+        "instruction_clarity": {
+          "score": 9,
+          "evidence": "Existing assessment workflow now spells out evidence for each readiness dimension."
+        },
+        "drupal_technical_accuracy": {
+          "score": 9,
+          "evidence": "Discovery, stability, path/profile, abandonment and candidate metadata guidance complement the independently verified Composer procedures."
+        },
+        "functional_correctness": {
+          "score": null,
+          "evidence": "Synthetic Composer solves and source assessment were exercised. No actual Drupal upgrade or complete site rehearsal was evaluated."
+        },
+        "skill_triggering_accuracy": {
+          "score": null,
+          "evidence": "Native automatic triggering remains unverified."
+        },
+        "security_authorization": {
+          "score": 9,
+          "evidence": "Keeps upgrades and fixes prohibited; isolated constraints, preserved security policy, and source redaction documented."
+        },
+        "error_handling": {
+          "score": 9,
+          "evidence": "Reports missing lock, runner, platform and per-site readiness gaps with a static path forward."
+        },
+        "maintainability_token_efficiency": {
+          "score": 8,
+          "evidence": "No extra skill references or production helpers, with more readiness and source discovery detail. No token telemetry."
+        },
+        "cross_platform_compatibility": {
+          "score": null,
+          "evidence": "Only Codex installation and metadata discovery established."
+        },
+        "documentation_quality": {
+          "score": 9,
+          "evidence": "The Composer reference ties solver and site evidence to primary documentation and exact target constraints."
+        }
+      },
+      "previous_instruction_score": {
+        "score_out_of_10": 8.31,
+        "assessed_weight_percent": 65,
+        "full_weighted_score": null
+      },
+      "revised_instruction_score": {
+        "score_out_of_10": 8.92,
+        "assessed_weight_percent": 65,
+        "full_weighted_score": null
+      }
+    }
+  }
+}

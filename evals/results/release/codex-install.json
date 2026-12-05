@@ -1,0 +1,17 @@
+{
+  "client": "codex-cli 0.173.0-alpha.4.1",
+  "marketplace": "drupal-ai",
+  "plugin": "drupal-ai-skills@drupal-ai",
+  "plugin_version": "0.1.0",
+  "cached_files_match": true,
+  "plugin_discovery": [
+    "drupal-ai-skills:drupal-11-check",
+    "drupal-ai-skills:drupal-custom-module",
+    "drupal-ai-skills:drupal-sanity-check"
+  ],
+  "workspace_discovery": [
+    "drupal-11-check",
+    "drupal-custom-module",
+    "drupal-sanity-check"
+  ]
+}

@@ -1,0 +1,8 @@
+<?php
+
+/**
+ * Implements hook_theme().
+ */
+function site_report_theme(): array {
+  return ['site_report_card' => ['variables' => ['label' => '']]];
+}

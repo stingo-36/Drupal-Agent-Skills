@@ -1,0 +1,6 @@
+source: deployment declaration
+php: '8.2.0'
+database_engine: mysql
+database_version: '5.7'
+composer_version: null
+observed_runtime: null

@@ -1,0 +1,8 @@
+<?php
+
+/**
+ * Implements hook_theme().
+ */
+function clean_sample_theme(): array {
+  return ['clean_sample_card' => ['variables' => ['title' => NULL]]];
+}

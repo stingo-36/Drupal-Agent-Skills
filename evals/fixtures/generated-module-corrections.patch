@@ -1,0 +1,59 @@
+--- a/existing_greeting/config/install/existing_greeting.settings.yml
++++ b/existing_greeting/config/install/existing_greeting.settings.yml
+@@ -1 +1,2 @@
++langcode: en
+ greeting: 'Hello'
+--- a/existing_greeting/src/Form/GreetingSettingsForm.php
++++ b/existing_greeting/src/Form/GreetingSettingsForm.php
+@@ -39,4 +39,15 @@
+     return parent::buildForm($form, $form_state);
+   }
+ 
++  /**
++   * {@inheritdoc}
++   */
++  public function validateForm(array &$form, FormStateInterface $form_state): void {
++    $config = $this->configFactory()->getEditable('existing_greeting.settings');
++    if ($config->get('langcode') === NULL) {
++      $config->set('langcode', $this->config('system.site')->get('default_langcode'));
++    }
++    parent::validateForm($form, $form_state);
++  }
++
+ }
+--- a/existing_greeting/existing_greeting.info.yml
++++ b/existing_greeting/existing_greeting.info.yml
+@@ -1,3 +1,4 @@
+ name: Existing greeting
+ type: module
++description: 'Displays a configurable greeting.'
+ core_version_requirement: '~10.6.0 || ~11.3.0'
+--- a/plain_notice/plain_notice.info.yml
++++ b/plain_notice/plain_notice.info.yml
+@@ -1,3 +1,4 @@
+ name: Plain Notice
+ type: module
++description: 'Displays a translated plain-text notice.'
+ core_version_requirement: '~10.6.0 || ~11.3.0'
+--- a/existing_greeting/tests/src/Functional/GreetingTest.php
++++ b/existing_greeting/tests/src/Functional/GreetingTest.php
+@@ -11,9 +11,19 @@
+  */
+ final class GreetingTest extends BrowserTestBase {
+ 
++  /**
++   * {@inheritdoc}
++   */
+   protected static $modules = ['existing_greeting'];
++
++  /**
++   * {@inheritdoc}
++   */
+   protected $defaultTheme = 'stark';
+ 
++  /**
++   * Tests role-based settings access and escaped greeting output.
++   */
+   public function testGreetingPermissionsAndRendering(): void {
+     $this->drupalLogin($this->drupalCreateUser(['access content']));
+     $this->drupalGet('hello');

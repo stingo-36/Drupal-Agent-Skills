@@ -1,0 +1,6 @@
+{
+  "name": "fixture/multisite",
+  "require": {"drupal/core-recommended": "10.6.0", "fixture/campus_profile": "1.0.0"},
+  "repositories": [{"type": "path", "url": "../packages/campus-profile"}],
+  "extra": {"drupal-scaffold": {"locations": {"web-root": "docroot/"}}}
+}

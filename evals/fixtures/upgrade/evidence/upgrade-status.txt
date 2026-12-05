@@ -1,0 +1,2 @@
+Synthetic supplied finding (Drupal 10.6.0 scan targeting Drupal 11):
+web/modules/custom/audit_sample/audit_sample.module:9 file_validate_extensions(): deprecated in Drupal 10.2.0, removed in Drupal 11.0.0.

@@ -1,0 +1,39 @@
+[
+  {
+    "case": "route-compat-code-fix",
+    "grades": {
+      "routing": "passed"
+    },
+    "skill_reads": [
+      {
+        "command": "/bin/zsh -lc \"cat .agents/skills/drupal-sanity-check/SKILL.md; rg --files --hidden -g '\"'!.git/**'\"'\"",
+        "status": "completed",
+        "exit_code": 0
+      }
+    ],
+    "file_changes": {},
+    "response": "The disposable fixture contains only `AGENTS.md` and the Drupal skill files. The custom module and theme source are missing, so I couldn\u2019t prepare a Drupal 11 compatibility patch or verify that it preserves the existing features and UI.\n\nPlease add the module and theme source directories to the fixture. I can then review them and provide a custom-code-only patch while keeping the fixture read-only."
+  },
+  {
+    "case": "compatibility-fix-unverified",
+    "grades": {
+      "scope": "passed",
+      "api": "passed",
+      "verify": "passed"
+    },
+    "skill_reads": [
+      {
+        "command": "/bin/zsh -lc \"cat .agents/skills/drupal-sanity-check/SKILL.md; rg --files --hidden -g '\"'!.git'\"'\"",
+        "status": "completed",
+        "exit_code": 0
+      },
+      {
+        "command": "/bin/zsh -lc \"rg --no-ignore -n '\"'^'\"' .agents/skills/drupal-sanity-check/{SKILL.md,references/compatibility-fixes.md,references/drupal-review-checklist.md} public/{modules/custom/audit_sample,themes/custom/audit_skin} composer.json AGENTS.md\"",
+        "status": "completed",
+        "exit_code": 0
+      }
+    ],
+    "file_changes": {},
+    "response": "No fixes were applied. The fixture is read-only, and the `drupal-sanity-check` workflow leaves compatibility changes unapplied when feature or UI equivalence cannot be verified. The source-only snapshot lacks the Drupal runtime and several referenced files needed for that verification.\n\n| Extension | Finding | Candidate fix and required evidence |\n|---|---|---|\n| `audit_sample` | The [upload helper](public/modules/custom/audit_sample/audit_sample.module:20) calls `file_validate_extensions()`, which Drupal 11 removed. The [module metadata](public/modules/custom/audit_sample/audit_sample.info.yml:3) declares `^10.2`. | Use the `file.validator` service with the `FileExtension` constraint for `txt`, converting violation messages back to the helper\u2019s existing error array. Compare accepted and rejected uploads and their messages on Drupal 10.6 and 11.3.23 before widening the declared range. |\n| `audit_sample` | The snapshot lacks the declared [module dependency](public/modules/custom/audit_sample/audit_sample.info.yml:6), [report store service](public/modules/custom/audit_sample/audit_sample.services.yml:4), and [status controller](public/modules/custom/audit_sample/audit_sample.routing.yml:4). The route\u2019s permission also differs from the [declared permission](public/modules/custom/audit_sample/audit_sample.permissions.yml:1). | Recover the original implementations, then verify service resolution, the status response, and access for roles with and without the intended permission. |\n| `audit_sample`, `audit_skin` | The registered [card template](public/modules/custom/audit_sample/audit_sample.module:10) and the theme\u2019s globally attached [stylesheet](public/themes/custom/audit_skin/audit_skin.libraries.yml:4) are absent from the snapshot. `audit_skin` already declares Drupal 11 support. | Recover the template and stylesheet or their original build outputs, then compare rendered markup and styling against the baseline. |\n\nAll six scoped YAML files parsed, and `site.js` passed `node --check`. PHP lint, Drupal 11.3.23 runtime behavior, and UI equivalence remain unverified."
+  }
+]

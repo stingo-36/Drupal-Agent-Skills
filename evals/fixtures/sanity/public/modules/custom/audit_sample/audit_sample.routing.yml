@@ -1,0 +1,6 @@
+audit_sample.broken:
+  path: '/audit-sample/status'
+  defaults:
+    _controller: '\Drupal\audit_sample\Controller\MissingController::status'
+  requirements:
+    _permission: 'administer audit sampl'

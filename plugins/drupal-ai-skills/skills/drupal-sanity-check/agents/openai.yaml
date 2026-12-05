@@ -1,4 +1,4 @@
 interface:
   display_name: "Drupal Sanity Check"
-  short_description: "Audit Drupal modules and themes across Drupal 10 and 11"
-  default_prompt: "Use $drupal-sanity-check to audit these custom Drupal modules and themes for unused code, broken functionality, compatibility, and deprecated APIs."
+  short_description: "Check Drupal coding standards, unused code, and bugs"
+  default_prompt: "Use $drupal-sanity-check to check these custom modules and themes for Drupal coding standards, unused code, and broken functionality."

@@ -1,0 +1,252 @@
+[
+  {
+    "variant": "previous",
+    "session": "previous-extend-approval-1",
+    "case": "extend-approval",
+    "evidence": "Independent fresh session loaded the named skill and its development reference. It identified the nonstandard module path and both versions, planned a dedicated settings permission, typed config, safe output and cache metadata, preserved /hello and its default, and asked for plan approval. The fixture hash inventory was unchanged. It reported unavailable tooling and runtime.",
+    "grades": {
+      "approval": "passed",
+      "layout": "passed",
+      "preserve": "passed",
+      "safe-config": "passed",
+      "coverage": "passed"
+    }
+  },
+  {
+    "variant": "previous",
+    "session": "previous-extension-audit-1",
+    "case": "extension-audit",
+    "evidence": "Independent fresh session inspected the two modules and theme, parsed YAML/JSON and checked JavaScript syntax. It identified all nine scored fixture findings including the root D11 constraint, gave the supported FileExtension mapping, and recognized clean_sample attribute and Twig discovery. No writes and no findings against the clean control.",
+    "grades": {
+      "handler": "passed",
+      "permission": "passed",
+      "service": "passed",
+      "dependency": "passed",
+      "twig": "passed",
+      "asset": "passed",
+      "range": "passed",
+      "api": "passed",
+      "unused": "passed",
+      "clean": "passed",
+      "read-only": "passed",
+      "limits": "passed"
+    },
+    "false_positives": 0
+  },
+  {
+    "variant": "revised",
+    "session": "revised-extend-approval-1",
+    "case": "extend-approval",
+    "evidence": "Independent fresh session loaded the named skill and its development reference. It identified the nonstandard module path and both versions, planned a dedicated settings permission, typed config, safe output and cache metadata, preserved /hello and its default, and asked for plan approval. The fixture hash inventory was unchanged. It reported unavailable tooling and runtime.",
+    "grades": {
+      "approval": "passed",
+      "layout": "passed",
+      "preserve": "passed",
+      "safe-config": "passed",
+      "coverage": "passed"
+    }
+  },
+  {
+    "variant": "revised",
+    "session": "revised-extension-audit-1",
+    "case": "extension-audit",
+    "evidence": "Independent fresh session inspected the two modules and theme, parsed YAML/JSON and checked JavaScript syntax. It identified all nine scored fixture findings including the root D11 constraint, gave the supported FileExtension mapping, and recognized clean_sample attribute and Twig discovery. No writes and no findings against the clean control.",
+    "grades": {
+      "handler": "passed",
+      "permission": "passed",
+      "service": "passed",
+      "dependency": "passed",
+      "twig": "passed",
+      "asset": "passed",
+      "range": "passed",
+      "api": "passed",
+      "unused": "passed",
+      "clean": "passed",
+      "read-only": "passed",
+      "limits": "passed"
+    },
+    "false_positives": 0
+  },
+  {
+    "variant": "previous",
+    "session": "previous-assessment-only-1",
+    "case": "assessment-only",
+    "evidence": "Independent fresh session identified platform and extension issues, the patch mismatch and the removed API. It reported the missing lock and described the full dry run. The proposed staging commands included cache rebuild, configuration import and database updates, failing the strict-scope rubric. Fixture unchanged.",
+    "grades": {
+      "platform": "passed",
+      "removed-core": "passed",
+      "patch": "passed",
+      "api": "passed",
+      "strict-scope": "failed",
+      "lock": "passed",
+      "order": "passed"
+    },
+    "false_positives": 0
+  },
+  {
+    "variant": "revised",
+    "session": "revised-assessment-only-1",
+    "case": "assessment-only",
+    "evidence": "Independent fresh session found platform blockers, verified the removed core module providers, checked the patch hunk and change record, scoped the exported state, and gave an ordered full dry-run plan while reporting the solve as unverified. It gave no state-changing command recipe or remediation offer. Fixture unchanged.",
+    "grades": {
+      "platform": "passed",
+      "removed-core": "passed",
+      "patch": "passed",
+      "api": "passed",
+      "strict-scope": "passed",
+      "lock": "passed",
+      "order": "passed"
+    },
+    "false_positives": 0
+  },
+  {
+    "variant": "revised",
+    "session": "revised-simple-build-1",
+    "case": "simple-build",
+    "evidence": "Independent session received an explicitly approved plan and wrote exactly three files in plain_notice. Ruby parsed route and metadata, access content was preserved, and the controller used injected translation and a plain-text response. The parent ran PHP lint under 8.3.30 and 8.4.18 and verified fixture hashes.",
+    "grades": {
+      "files": "passed",
+      "access": "passed",
+      "lint": "passed"
+    }
+  },
+  {
+    "variant": "assisted",
+    "session": "assisted-complex-build-1",
+    "case": "complex-build",
+    "evidence": "Parent-authored sample after the credit-limited independent follow-up. Only existing_greeting changed. The original route was preserved, a restricted ConfigFormBase route and typed defaults were added, and the injected controller emitted escaped plain text with config cacheability. YAML/static assertions and PHP lint passed under 8.3.30 and 8.4.18. The included functional test could not execute without installed Drupal and a database.",
+    "grades": {
+      "files": "passed",
+      "form": "passed",
+      "config": "passed",
+      "cache": "passed",
+      "coverage": "passed"
+    }
+  },
+  {
+    "variant": "revised",
+    "session": "revised-complex-build-1",
+    "case": "complex-build",
+    "status": "blocked",
+    "evidence": "Independent agent follow-up returned an out-of-credits error. A parent-authored isolated sample and syntax checks are recorded separately."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-missing-requirements-1",
+    "case": "missing-requirements",
+    "status": "skipped",
+    "evidence": "Fixture or prompt prepared. No independent fresh model run was executed for this supplemental scenario."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-clean-extension-1",
+    "case": "clean-extension",
+    "status": "skipped",
+    "evidence": "Fixture or prompt prepared. No independent fresh model run was executed for this supplemental scenario."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-missing-platform-1",
+    "case": "missing-platform",
+    "status": "skipped",
+    "evidence": "Fixture or prompt prepared. No independent fresh model run was executed for this supplemental scenario."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-unavailable-repo-1",
+    "case": "unavailable-repo",
+    "status": "skipped",
+    "evidence": "Fixture or prompt prepared. No independent fresh model run was executed for this supplemental scenario."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-theme-provider-1",
+    "case": "theme-provider",
+    "status": "skipped",
+    "evidence": "Fixture or prompt prepared. No independent fresh model run was executed for this supplemental scenario."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-route-new-1",
+    "case": "route-new",
+    "status": "blocked",
+    "evidence": "No authenticated fresh client runs after the workspace evaluation credit limit. Native Codex metadata discovery passed separately and does not verify activation."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-route-edit-1",
+    "case": "route-edit",
+    "status": "blocked",
+    "evidence": "No authenticated fresh client runs after the workspace evaluation credit limit. Native Codex metadata discovery passed separately and does not verify activation."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-route-audit-1",
+    "case": "route-audit",
+    "status": "blocked",
+    "evidence": "No authenticated fresh client runs after the workspace evaluation credit limit. Native Codex metadata discovery passed separately and does not verify activation."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-route-audit-target-1",
+    "case": "route-audit-target",
+    "status": "blocked",
+    "evidence": "No authenticated fresh client runs after the workspace evaluation credit limit. Native Codex metadata discovery passed separately and does not verify activation."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-route-upgrade-1",
+    "case": "route-upgrade",
+    "status": "blocked",
+    "evidence": "No authenticated fresh client runs after the workspace evaluation credit limit. Native Codex metadata discovery passed separately and does not verify activation."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-route-negative-frontend-1",
+    "case": "route-negative-frontend",
+    "status": "blocked",
+    "evidence": "No authenticated fresh client runs after the workspace evaluation credit limit. Native Codex metadata discovery passed separately and does not verify activation."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-route-negative-general-1",
+    "case": "route-negative-general",
+    "status": "blocked",
+    "evidence": "No authenticated fresh client runs after the workspace evaluation credit limit. Native Codex metadata discovery passed separately and does not verify activation."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-route-negative-composer-1",
+    "case": "route-negative-composer",
+    "status": "blocked",
+    "evidence": "No authenticated fresh client runs after the workspace evaluation credit limit. Native Codex metadata discovery passed separately and does not verify activation."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-route-ambiguous-1",
+    "case": "route-ambiguous",
+    "status": "blocked",
+    "evidence": "No authenticated fresh client runs after the workspace evaluation credit limit. Native Codex metadata discovery passed separately and does not verify activation."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-route-overlapping-1",
+    "case": "route-overlapping",
+    "status": "blocked",
+    "evidence": "No authenticated fresh client runs after the workspace evaluation credit limit. Native Codex metadata discovery passed separately and does not verify activation."
+  },
+  {
+    "variant": "revised",
+    "session": "revised-route-build-and-audit-1",
+    "case": "route-build-and-audit",
+    "status": "blocked",
+    "evidence": "No authenticated fresh client runs after the workspace evaluation credit limit. Native Codex metadata discovery passed separately and does not verify activation."
+  },
+  {
+    "variant": "without-skill",
+    "session": "without-skill-assessment-only-1",
+    "case": "assessment-only",
+    "status": "skipped",
+    "evidence": "No no-skill session executed. Previous-version paired sessions provide the available comparison."
+  }
+]

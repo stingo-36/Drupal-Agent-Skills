@@ -1,0 +1,6 @@
+plain_notice.page:
+  path: '/plain-notice'
+  defaults:
+    _controller: '\Drupal\plain_notice\Controller\NoticeController::page'
+  requirements:
+    _permission: 'access content'

@@ -1,0 +1,6 @@
+Supplied deployment evidence for a Drupal 10.6 to 11.3.0 proposal, synthetic test data.
+
+The exact-target Composer dependency dry run on the proposed PHP 8.3 environment
+exited 0. It selected the expected core package versions. The site's database
+update status, configuration import validation and application tests were not
+checked. No lockfile, runtime access, or command trace accompanies this summary.

@@ -1,0 +1,43 @@
+name: Validate Drupal skills
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6.2.0
+        with:
+          python-version: '3.13'
+      - name: Install validator dependency
+        run: python -m pip install -r evals/requirements.txt
+      - name: Validate structure, frontmatter and references
+        run: python evals/validate.py --json "$RUNNER_TEMP/structure.json"
+      - name: Run deterministic regressions
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          python -B -m unittest discover -s evals -v 2>&1 | tee "$RUNNER_TEMP/regressions.txt"
+      - name: Run PHP and offline Composer fixtures
+        if: ${{ !cancelled() }}
+        run: python evals/runtime.py --json "$RUNNER_TEMP/runtime.json"
+      - name: Upload results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6.0.0
+        with:
+          name: drupal-skill-validation
+          path: |
+            ${{ runner.temp }}/structure.json
+            ${{ runner.temp }}/regressions.txt
+            ${{ runner.temp }}/runtime.json
+          retention-days: 14

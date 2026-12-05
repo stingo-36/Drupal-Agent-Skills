@@ -1,4 +1,4 @@
 interface:
   display_name: "Drupal Custom Module"
-  short_description: "Build Drupal 10 and 11 compatible custom modules"
-  default_prompt: "Use $drupal-custom-module to build the requested custom Drupal module with a shared Drupal 10 and 11 codebase and verify coding standards and deprecations."
+  short_description: "Create custom modules using Drupal standards"
+  default_prompt: "Use $drupal-custom-module to plan a standard custom Drupal module for this feature, then wait for approval."
