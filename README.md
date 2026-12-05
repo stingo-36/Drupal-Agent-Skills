@@ -19,7 +19,7 @@ codex plugin marketplace add /path/to/Drupal-Agent-Skills
 codex plugin add drupal-ai-skills@drupal-ai
 ```
 
-In a new Codex session for the Drupal project, type `$` and select a skill such as `$drupal-ai-skills:drupal-custom-module`. You can also copy the individual skill folders into the Drupal project's `.agents/skills/` and use the unqualified skill name. The local marketplace install and both discovery paths were verified with the Codex CLI version in [the test report](TEST_REPORT.md). [Codex CLI reference](https://learn.chatgpt.com/docs/cli/reference#codex-plugin)
+In a new Codex session for the Drupal project, type `$` and select a skill such as `$drupal-ai-skills:drupal-custom-module`. You can also copy the individual skill folders into the Drupal project's `.agents/skills/` and use the unqualified skill name. The local marketplace install and both discovery paths were verified with Codex CLI `0.173.0-alpha.4.1`. [Codex CLI reference](https://learn.chatgpt.com/docs/cli/reference#codex-plugin)
 
 ### Claude Code, Cursor and Google Antigravity
 
@@ -36,7 +36,4 @@ Copy each required folder from `plugins/drupal-ai-skills/skills/` into the clien
 ## Development and evaluation
 
 - [Testing and evaluation](TESTING.md)
-- [Audit findings and changes](AUDIT_REPORT.md)
-- [Observed test results and release status](TEST_REPORT.md)
-- [Follow-up quality review and before/after ratings](QUALITY_REPORT.md)
 - [Changelog](CHANGELOG.md)

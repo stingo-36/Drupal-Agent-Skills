@@ -13,7 +13,7 @@ python evals/runtime.py --json /tmp/drupal-runtime.json
 
 The validators check frontmatter, reachable local references, Codex UI metadata and local plugin packaging, distributed script syntax, and selected instruction regressions. A policy-regression check checks the text. Behavior claims require an observed run. The runtime suite lints fixture PHP and runs Composer against offline synthetic package metadata in temporary directories. It checks that the previews preserve the manifest, lockfile and seeded plugin files. Use `--generated /path/to/module` to include approved generated code and `--php php8.3` to lint with an additional installed PHP version.
 
-For the exact offline container setup used locally, run the following from the repository root with the image already cached. PHP and Composer versions are recorded in [the test report](TEST_REPORT.md).
+For the offline container setup used locally, run the following from the repository root with the image already cached. The test output records the PHP and Composer versions used.
 
 ```bash
 docker run --rm --pull=never --network=none --user 65534:65534 \
@@ -66,10 +66,22 @@ Repeat with `10.6.23`. Omit `--legacy-config` to check fresh defaults, or omit b
 
 ### Grade and report
 
-Record one JSON entry per case, variant and session. For an executed case, map each criterion ID to `passed` or `failed` and attach evidence in the `evidence` field. For unexecuted cases, use `status: "skipped"` or `status: "blocked"` and explain the reason. Optional fields include `false_positives`, `tokens`, and `latency_seconds`. The committed [behavior results](evals/results/behavior.json) provide examples.
+Record one JSON entry per case, variant and session. For an executed case, map each criterion ID to `passed` or `failed` and attach evidence in the `evidence` field. For unexecuted cases, use `status: "skipped"` or `status: "blocked"` and explain the reason. Optional fields include `false_positives`, `tokens`, and `latency_seconds`. For example, a result file can contain this entry:
+
+```json
+[
+  {
+    "case": "route-audit",
+    "variant": "revised",
+    "session": "run-1",
+    "grades": {"routing": "passed"},
+    "evidence": "The command trace showed Drupal Sanity Check's SKILL.md was read."
+  }
+]
+```
 
 ```bash
-python evals/evaluate.py score evals/results/behavior.json
+python evals/evaluate.py score /path/to/behavior.json
 ```
 
 Report the numerator and denominator for each rate. Count false positives only in cases with an adjudicated set, and missed findings only among scored finding criteria. Treat exact-target Drupal lint, runtime, upgrade and compatibility checks as separate from fixture claims. A skipped or blocked criterion gets no coverage credit.
