@@ -10,28 +10,68 @@ For a compatibility repair, try “Use Drupal 11 Check to make `my_module` and `
 
 ## Install
 
-### Codex
+### Quick install with the Skills CLI
 
-Register this checkout as a local marketplace and install the bundled plugin.
+With Node.js 22.20 or later, run this from your Drupal project root.
+
+```bash
+npx skills add stingo-36/Drupal-Agent-Skills
+```
+
+Use `--agent` to choose a client explicitly. For Claude Code or Cursor, run the matching command.
+
+```bash
+# Claude Code
+npx skills add stingo-36/Drupal-Agent-Skills --agent claude-code
+
+# Cursor
+npx skills add stingo-36/Drupal-Agent-Skills --agent cursor
+```
+
+The installer defaults to the current project. Add `--global` to install for your user account across projects, or `--skill drupal-sanity-check` to select just that skill. [Skills CLI documentation](https://github.com/vercel-labs/skills#install-a-skill)
+
+### Manual install for Claude Code, Cursor, and other agents
+
+Clone this repository from a directory where you keep your tools.
+
+```bash
+git clone https://github.com/stingo-36/Drupal-Agent-Skills.git
+```
+
+Set `skill_source` to the absolute path to that checkout, then run the commands from your Drupal project root. The example installs all three skills for Claude Code. Set `skill_target` to the directory in the table for your client.
+
+```bash
+cd /path/to/your-drupal-project
+skill_source='/path/to/Drupal-Agent-Skills/plugins/drupal-ai-skills/skills'
+skill_target='.claude/skills'
+mkdir -p "$skill_target"
+cp -R "$skill_source"/drupal-* "$skill_target/"
+```
+
+| Client | Set `skill_target` to | Try it in a new project session |
+| --- | --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills` | Run `/drupal-sanity-check`. |
+| [Cursor](https://cursor.com/changelog/2-4) | `.cursor/skills` | In Agent chat, type `/` and select `drupal-sanity-check`. |
+| [Google Antigravity](https://antigravity.google/docs/skills) | `.agents/skills` | Run `/drupal-sanity-check`. |
+| [Codex](https://developers.openai.com/codex/skills) | `.agents/skills` | Type `$` and select `drupal-sanity-check`. |
+| [GitHub Copilot in VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills) | `.github/skills` | In Copilot Chat, type `/` and select `drupal-sanity-check`. |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.gemini/skills` | Run `/skills list`, then ask Gemini to use `drupal-sanity-check`. |
+| [OpenCode](https://opencode.ai/docs/skills/) | `.opencode/skills` | Ask OpenCode to use `drupal-sanity-check`. |
+
+For a single skill, replace `drupal-*` with its folder name, such as `drupal-sanity-check`. Copy the entire folder to keep its references and assets alongside `SKILL.md`.
+
+Claude Code CLI discovery was verified for all three skills. Cursor and Antigravity CLI launches were verified. Skill discovery and activation in those clients and in Copilot, Gemini CLI, and OpenCode still need testing. See [Testing and evaluation](TESTING.md).
+
+### Codex plugin
+
+Clone the repository as shown above, then register that checkout as a local marketplace and install the bundled plugin.
 
 ```bash
 codex plugin marketplace add /path/to/Drupal-Agent-Skills
 codex plugin add drupal-ai-skills@drupal-ai
 ```
 
-In a new Codex session for the Drupal project, type `$` and select a skill such as `$drupal-ai-skills:drupal-custom-module`. You can also copy the individual skill folders into the Drupal project's `.agents/skills/` and use the unqualified skill name. The local marketplace install and both discovery paths were verified with Codex CLI `0.173.0-alpha.4.1`. [Codex CLI reference](https://learn.chatgpt.com/docs/cli/reference#codex-plugin)
-
-### Claude Code, Cursor and Google Antigravity
-
-Copy each required folder from `plugins/drupal-ai-skills/skills/` into the client directory below in the Drupal project. Copy the complete skill folder so the relative references and assets remain available. Start a fresh project session and use the client's skill picker or slash command when available.
-
-| Client | Project directory | Verification |
-| --- | --- | --- |
-| Claude Code | `.claude/skills/` | Native CLI found all three project skill commands. Activation requires a signed-in session. |
-| Cursor | `.cursor/skills/` | Standalone CLI launch verified. Discovery and triggering are unverified. |
-| Google Antigravity | `.agents/skills/` | Standalone CLI launch verified. Discovery and triggering are unverified. |
-
-[Claude Code skills](https://code.claude.com/docs/en/skills) · [Cursor 2.4 skills](https://cursor.com/changelog/2-4) · [Google Antigravity skills](https://antigravity.google/docs/skills)
+In a new Codex session for the Drupal project, type `$` and select a skill such as `$drupal-ai-skills:drupal-custom-module`. The local marketplace install and discovery from both the plugin and `.agents/skills` were verified with Codex CLI `0.173.0-alpha.4.1`. [Codex CLI reference](https://learn.chatgpt.com/docs/cli/reference#codex-plugin)
 
 ## Development and evaluation
 
